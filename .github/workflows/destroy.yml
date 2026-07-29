@@ -2,6 +2,11 @@ name: "Terraform Destroy"
 
 on:
   workflow_dispatch: # Enables the manual trigger button in GitHub
+    inputs:
+      subfolder: 
+        description: 'Subfolder path under ./labs'
+        required: true
+        type: string
 
 jobs:
   destroy:
@@ -24,6 +29,8 @@ jobs:
 
       - name: Terraform Init
         run: terraform init
+        working-directory: ./labs/${{ inputs.subfolder }}
 
       - name: Terraform Destroy
         run: terraform destroy -auto-approve
+        working-directory: ./labs/${{ inputs.subfolder }}
