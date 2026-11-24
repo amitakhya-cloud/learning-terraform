@@ -6,15 +6,15 @@ terraform {
     }
   }
 
-required_version = ">=1.2"
+  required_version = ">=1.2"
 
-backend "s3" {
-    bucket = "learn-terraform-amit"
-    key = "02-custom-vpc/terraform.tfstate"
-    region = "ap-southeast-2"
-    encrypt = true
+  backend "s3" {
+    bucket       = "learn-terraform-amitakhya"
+    key          = "02-custom-vpc/terraform.tfstate"
+    region       = "ap-southeast-2"
+    encrypt      = true
     use_lockfile = true
-    }
+  }
 }
 provider "aws" {
   region = "ap-southeast-2"

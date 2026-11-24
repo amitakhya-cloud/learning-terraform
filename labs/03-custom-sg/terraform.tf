@@ -9,7 +9,7 @@ terraform {
   required_version = ">=1.2"
 
   backend "s3" {
-    bucket       = "learn-terraform-amit"
+    bucket       = "learn-terraform-amitakhya"
     key          = "03-custom-sg/terraform.tfstate"
     region       = "ap-southeast-2"
     encrypt      = true
