@@ -12,7 +12,7 @@ data "terraform_remote_state" "custom_sg" {
 
   config = {
     bucket = "learn-terraform-amitakhya"
-    key          = "03-custom-sg/terraform.tfstate"
-    region       = "ap-southeast-2"
+    key    = "03-custom-sg/terraform.tfstate"
+    region = "ap-southeast-2"
   }
 }
