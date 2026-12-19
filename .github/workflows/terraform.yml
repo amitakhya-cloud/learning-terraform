@@ -25,11 +25,14 @@ jobs:
       - name: Verify AWS identity
         run: aws sts get-caller-identity
       - name: Verify Terraform state access
-        run: aws s3 ls s3://learn-terraform-amitakhya/02-custom-vpc/ 
+        run: aws s3 ls s3://learn-terraform-amitakhya/02-custom-vpc/
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: "1.15.8"
+      - name: Initialise Custom VPC Terraform
+        working-directory: ./labs/02-custom-vpc
+        run: terraform init -input=false
       - name: Terraform Format Check
         run: terraform fmt -check -recursive
       - name: Terraform Validate
