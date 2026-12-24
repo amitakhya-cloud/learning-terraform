@@ -1,5 +1,7 @@
 name: Terraform CI
-
+concurrency:
+  group: terraform-02-custom-vpc
+  cancel-in-progress: false
 on:
   push:
     branches:
