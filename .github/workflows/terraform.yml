@@ -41,7 +41,21 @@ jobs:
       
       - name: Terraform Plan
         working-directory: ./labs/02-custom-vpc
-        run: terraform plan -input=false -no-color
+        run: |
+          set -o pipefail
+          terraform plan -input=false -no-color | tee plan.txt
+      - name: Generate Terraform Summary
+        run: |
+          echo "## Terraform Plan Summary" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+
+          if grep -q '^Plan:' labs/02-custom-vpc/plan.txt; then
+            grep '^Plan:' labs/02-custom-vpc/plan.txt >> "$GITHUB_STEP_SUMMARY"
+          elif grep -q '^No changes' labs/02-custom-vpc/plan.txt; then
+            grep '^No changes' labs/02-custom-vpc/plan.txt >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Terraform plan result could not be identified." >> "$GITHUB_STEP_SUMMARY"
+          fi
       
       - name: Terraform Format Check
         run: terraform fmt -check -recursive
@@ -54,3 +68,4 @@ jobs:
 
 permissions:
   contents: read
+  pull-requests: write
