@@ -1,0 +1,71 @@
+name: Deploy Terraform lab
+
+on:
+  workflow_dispatch:
+    inputs:
+      lab:
+        description: Lab to apply
+        required: true
+        type: choice
+        options:
+          - 02-custom-vpc
+          - 03-custom-sg
+          - 04-ec2-sg
+      ssh_allowed_cidr:
+        description: Public IPv4 CIDR for SSH, such as 115.70.50.46/32 (used by Lab 03)
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: terraform-lab-apply
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Plan and apply selected lab
+    runs-on: ubuntu-latest
+    steps:
+      - name: Require main branch
+        run: |
+          if [[ "$GITHUB_REF" != "refs/heads/main" ]]; then
+            echo "::error::Run this workflow from main after merging the pull request."
+            exit 1
+          fi
+
+      - name: Require SSH CIDR for the security group lab
+        if: inputs.lab == '03-custom-sg'
+        env:
+          SSH_CIDR: ${{ inputs.ssh_allowed_cidr }}
+        run: |
+          if [[ -z "$SSH_CIDR" ]]; then
+            echo "::error::Enter your current public IPv4 CIDR, ending in /32."
+            exit 1
+          fi
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ap-southeast-2
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.15.8"
+
+      - name: Initialize, plan, and apply
+        env:
+          TF_WORKING_DIR: labs/${{ inputs.lab }}
+          TF_VAR_ssh_allowed_cidr: ${{ inputs.ssh_allowed_cidr }}
+        run: |
+          terraform -chdir="$TF_WORKING_DIR" init -input=false
+          terraform -chdir="$TF_WORKING_DIR" plan -input=false -out=tfplan
+          terraform -chdir="$TF_WORKING_DIR" apply -input=false tfplan
+          terraform -chdir="$TF_WORKING_DIR" output

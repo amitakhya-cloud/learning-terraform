@@ -11,6 +11,6 @@ resource "aws_security_group" "custom_sg" {
     from_port   = 22
     to_port     = 22
     protocol    = "tcp"
-    cidr_blocks = ["115.70.50.24/32"]
+    cidr_blocks = [var.ssh_allowed_cidr]
   }
 }
