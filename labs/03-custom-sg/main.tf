@@ -13,4 +13,10 @@ resource "aws_security_group" "custom_sg" {
     protocol    = "tcp"
     cidr_blocks = [var.ssh_allowed_cidr]
   }
+  ingress {
+    description = "Allow public HTTP"
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
 }
