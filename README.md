@@ -2,6 +2,18 @@
 
 A hands-on Terraform learning repository for provisioning AWS resources and practicing GitHub Actions. The examples build from a single EC2 instance to a reusable network, security group, and web server setup.
 
+## Objective
+
+Build a small AWS environment with Terraform, learn how Terraform plans and tracks infrastructure changes, and connect infrastructure provisioning to configuration management and CI/CD. The hands-on project creates a VPC and public subnet, manages access with a security group, launches an EC2 instance, and uses Ansible to install and serve a simple Nginx page. GitHub Actions runs Terraform checks and provides a deliberate manual deployment path.
+
+The goal is to understand each stage and its trade-offs, including remote state, dependency sharing, least-privilege access, and recovery when state writing fails.
+
+## Project status and next steps
+
+The core end-to-end exercise has been completed: Terraform provisioned the AWS network, security group, and Ubuntu EC2 instance; Ansible configured Nginx; and HTTP responses were checked on the Ubuntu host and a separate Amazon Linux practice host. The repository also contains smaller labs for variables, locals, data sources, modules, and functions.
+
+Next, the project can be made more production-like by composing the reusable module exercises into the end-to-end deployment, separating plan from apply with a reviewed plan artifact and protected environment approval, using GitHub OIDC instead of long-lived AWS access keys, and adding a clear cleanup path. These are planned improvements, not claims about the current workflow.
+
 ## What this repository practices
 
 | Lab | Main idea | What it demonstrates |
