@@ -1,3 +1,4 @@
+# These data sources let Lab 04 use network and security-group IDs from prior labs.
 data "terraform_remote_state" "custom_network" {
   backend = "s3"
 

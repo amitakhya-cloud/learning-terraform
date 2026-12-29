@@ -1,5 +1,6 @@
 name: Recover Lab 02 Terraform state
 
+# Manual recovery: import AWS objects that already exist, then compare with configuration.
 on:
   workflow_dispatch:
     inputs:

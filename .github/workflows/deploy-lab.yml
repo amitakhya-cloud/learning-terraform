@@ -1,5 +1,6 @@
 name: Deploy Terraform lab
 
+# Manual deployment: choose a lab, create a saved plan, then apply that exact plan.
 on:
   workflow_dispatch:
     inputs:
